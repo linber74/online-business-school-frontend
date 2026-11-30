@@ -1,4 +1,4 @@
-import type { Course, User, Enrollment } from "../types";
+import type { Course, User, Enrollment, Lecture } from "../types";
 
 export const mockCourses: Course[] = [
   {
@@ -64,4 +64,75 @@ export const mockUsers: MockUser[] = [
 export const mockEnrollments: Enrollment[] = [
   { id: 1, userId: 1, courseId: 1, status: "Confirmed" },
   { id: 2, userId: 1, courseId: 2, status: "Pending" },
+];
+
+export const mockLectures: Lecture[] = [
+  // Marketing basics (courseId 1)
+  {
+    id: 1,
+    courseId: 1,
+    title: "Introduction to marketing",
+    link: "https://example.com/marketing-1",
+    order: 1,
+  },
+  {
+    id: 2,
+    courseId: 1,
+    title: "Know your customer",
+    link: "https://example.com/marketing-2",
+    order: 2,
+  },
+  {
+    id: 3,
+    courseId: 1,
+    title: "Marketing channels and campaigns",
+    link: "https://example.com/marketing-3",
+    order: 3,
+  },
+
+  // Leadership (courseId 2)
+  {
+    id: 4,
+    courseId: 2,
+    title: "What is leadership?",
+    link: "https://example.com/leadership-1",
+    order: 1,
+  },
+  {
+    id: 5,
+    courseId: 2,
+    title: "Communication and feedback",
+    link: "https://example.com/leadership-2",
+    order: 2,
+  },
+  {
+    id: 6,
+    courseId: 2,
+    title: "Leading a team through change",
+    link: "https://example.com/leadership-3",
+    order: 3,
+  },
+
+  // Financial analysis (courseId 3)
+  {
+    id: 7,
+    courseId: 3,
+    title: "Reading a balance sheet",
+    link: "https://example.com/finance-1",
+    order: 1,
+  },
+  {
+    id: 8,
+    courseId: 3,
+    title: "Income statement and cash flow",
+    link: "https://example.com/finance-2",
+    order: 2,
+  },
+  {
+    id: 9,
+    courseId: 3,
+    title: "Key ratios and decision making",
+    link: "https://example.com/finance-3",
+    order: 3,
+  },
 ];
