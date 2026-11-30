@@ -62,4 +62,12 @@ export type NewCourseData = {
     durationUnit: DurationUnit;
     price: number;
     imageUrl: string;
+};
+
+export type Lecture = {
+    id: number;
+    courseId: number;
+    title: string;
+    link: string;
+    order: number; //order in the course
 }

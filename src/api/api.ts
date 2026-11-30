@@ -3,6 +3,7 @@ import {
   mockEnrollments,
   mockUsers,
   type MockUser,
+  mockLectures,
 } from "./mockData";
 import type {
   AdminEnrollment,
@@ -12,6 +13,7 @@ import type {
   NewCourseData,
   RegisterData,
   User,
+  Lecture,
 } from "../types";
 
 const FETCH_DELAY = 0;
@@ -157,4 +159,12 @@ export async function createCourse(data: NewCourseData): Promise<Course> {
   mockCourses.push(newCourse);
 
   return newCourse;
+}
+
+export async function getLectures(courseId: number): Promise<Lecture[]> {
+  await delay(FETCH_DELAY);
+  const lectures = mockLectures
+    .filter((l) => l.courseId === courseId)
+    .sort((a, b) => a.order - b.order);
+  return lectures;
 }
