@@ -43,7 +43,7 @@ function Lectures() {
     return (
       <main className="lectures">
         <h2>Lectures: {data.title}</h2>
-        <p>No lectures yet</p>
+        <p>No lectures yet.</p>
         <Link className="lectures-back" to="/my-courses">Back to My Courses</Link>
       </main>
     );

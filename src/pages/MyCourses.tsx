@@ -48,7 +48,14 @@ function MyCourses() {
             <p>
               Duration: {item.course.duration} {item.course.durationUnit}
             </p>
-            <Link to={`/courses/${item.course.id}`}>View course</Link>
+            <div className="my-courses-actions">
+              <Link to={`/courses/${item.course.id}`}>View course</Link>
+              {item.status === "Confirmed" && (
+                <Link to={`/courses/${item.course.id}/lectures`}>
+                  Go to lectures
+                </Link>
+              )}
+            </div>
           </div>
         ))}
       </div>
