@@ -34,7 +34,17 @@ function Lectures() {
       <main className="lectures">
         <h2>Lectures</h2>
         <p>You don't have access to this course yet.</p>
-        <Link to="/my-courses">Go to My Courses</Link>
+        <Link className="lectures-back" to="/my-courses">Back to My Courses</Link>
+      </main>
+    );
+  }
+
+  if (data.lectures.length === 0) {
+    return (
+      <main className="lectures">
+        <h2>Lectures: {data.title}</h2>
+        <p>No lectures yet</p>
+        <Link className="lectures-back" to="/my-courses">Back to My Courses</Link>
       </main>
     );
   }
@@ -57,6 +67,7 @@ function Lectures() {
           </li>
         ))}
       </ul>
+      <Link className="lectures-back" to="/my-courses">Back to My Courses</Link>
     </main>
   );
 }

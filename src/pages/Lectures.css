@@ -4,6 +4,11 @@
     padding: 1rem;
 }
 
+.lectures-back{
+display: inline-block;
+margin-top: 1rem;
+}
+
 .lectures-list{
    list-style: none;
    display: flex;
