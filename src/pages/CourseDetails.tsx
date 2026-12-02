@@ -62,14 +62,28 @@ function CourseDetails() {
     applyContent = <Link to="/login">Log in to apply</Link>;
   } else if (user.roles.includes("student")) {
     if (data.status) {
-      applyContent = <p>You have applied. Status: {data.status}</p>;
+      if (data.status === "Pending") {
+        applyContent = (
+          <>
+            <p>Application received. Pay, then wait for confirmation.</p>
+            {data.course.paymentUrl && (
+              <a
+                className="btn course-payment"
+                href={data.course.paymentUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Go to payment
+              </a>
+            )}
+          </>
+        );
+      } else {
+        applyContent = <p>You have applied. Status: {data.status}</p>;
+      }
     } else {
       applyContent = (
-        <button
-          className="btn"
-          onClick={handleApply}
-          disabled={saving}
-        >
+        <button className="btn" onClick={handleApply} disabled={saving}>
           Apply
         </button>
       );
