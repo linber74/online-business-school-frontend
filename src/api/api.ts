@@ -14,6 +14,7 @@ import type {
   RegisterData,
   User,
   Lecture,
+  Enrollment,
 } from "../types";
 
 const FETCH_DELAY = 0;
@@ -132,6 +133,33 @@ export async function updateEnrollmentStatus(
     throw new Error("Enrollment not found");
   }
   enrollment.status = status;
+}
+
+export async function createEnrollment(
+  userId: number,
+  courseId: number,
+): Promise<void> {
+  await delay(FETCH_DELAY);
+
+  const course = mockCourses.find((item) => item.id === courseId);
+  if (!course) {
+    throw new Error("Course not found");
+  }
+
+  const existing = mockEnrollments.find(
+    (i) => i.userId === userId && i.courseId === courseId,
+  );
+  if (existing) {
+    throw new Error("You have already applied");
+  }
+
+  const newEnrollment: Enrollment = {
+    id: nextId(mockEnrollments),
+    userId: userId,
+    courseId: courseId,
+    status: "Pending",
+  };
+  mockEnrollments.push(newEnrollment);
 }
 
 export async function createCourse(data: NewCourseData): Promise<Course> {
