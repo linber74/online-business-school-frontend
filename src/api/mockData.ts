@@ -21,6 +21,7 @@ export const mockCourses: Course[] = [
     durationUnit: "hours",
     price: 390,
     code: "LDR101",
+    paymentUrl: "https://example.com/pay-leadership",
   },
   {
     id: 3,

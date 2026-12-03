@@ -8,7 +8,8 @@ export type Course = {
     duration: number;
     durationUnit: DurationUnit;
     price: number;
-    code: string
+    code: string;
+    paymentUrl?: string;
 }
 
 export type Role = 
