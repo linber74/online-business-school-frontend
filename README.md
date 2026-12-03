@@ -3,8 +3,8 @@
 Frontend for the Online Business School, an online school with live and
 recorded lectures. Built by the LIA student team.
 
-> Status: in development. The backend is not connected yet. The app uses a
-> mock API with fake test data.
+> Status: in development. The backend is not connected yet. The website uses
+> a mock API with fake test data.
 
 ## Tech
 - React + TypeScript
@@ -36,11 +36,19 @@ until the backend is connected.
 | Admin   | admin@test.com    | admin12345  |
 | Teacher | teacher@test.com  | teacher12345 |
 
+The test student has three different course states, so every case can be
+tested:
+
+| Course             | Status for the test student            |
+|--------------------|----------------------------------------|
+| Marketing basics   | Confirmed (lectures available)         |
+| Leadership         | Pending (has a payment link)           |
+| Financial analysis | Not applied yet (can apply)            |
 
 ## Roles and start pages
 | Role    | Start page | Can access                          |
 |---------|------------|-------------------------------------|
-| Student | /dashboard | Courses, My courses, Student info   |
+| Student | /dashboard | Courses, My courses, Lectures, Student info |
 | Teacher | /teacher   | Teacher area                        |
 | Admin   | /admin     | Admin area, enrollments, new course |
 
@@ -53,7 +61,7 @@ by `ProtectedRoute`.
 
 ## Pages
 - Public: Home, Courses, Course details, Login, Register
-- Student: Dashboard, My courses, Student info
+- Student: Dashboard, My courses, Lectures (/courses/:id/lectures), Student info
 - Admin: /admin, /admin/enrollments, /admin/courses/new
 - Teacher: /teacher (empty for now)
 - Error pages: 403 (no access), 404 (not found)
@@ -63,6 +71,8 @@ by `ProtectedRoute`.
 - Login with role-based start pages
 - Courses with unique course code
 - Course duration in hours or weeks
+- Students apply to a course on the course page (see Enrollment flow)
+- Lectures page for each course, only for students with a Confirmed enrollment
 - Home page with clickable cards (Courses, Lectures, Student info)
 - Admin confirms or rejects enrollments
 - Admin creates courses (form with validation)
@@ -77,6 +87,27 @@ by `ProtectedRoute`.
 | Completed | The course is finished                   |
 
 The type is `EnrollmentStatus` in `src/types/index.ts`.
+
+## Enrollment flow
+1. The student clicks **Apply** on the course page. This creates an
+   enrollment with status `Pending` (`createEnrollment`). A student can only
+   apply once per course
+2. While `Pending`, the page says to pay and wait for confirmation. If the
+   course has a `paymentUrl`, a "Go to payment" link opens the external
+   payment page in a new tab
+3. The admin confirms or rejects the enrollment in `/admin/enrollments`
+4. When the status is `Confirmed`, My Courses shows "Go to lectures" and the
+   lectures page is open for the student
+
+Notes:
+- `paymentUrl` is an optional field on `Course`. The mock data uses a
+  placeholder link. It is not in the admin course form yet
+- The payment flow is not confirmed with the customer yet
+- Only `Confirmed` gives access to the lectures. Whether `Completed` should
+  keep the access is not decided yet
+- The checks in the frontend are only for user experience. The backend must
+  check duplicate applications, the owner of the enrollment and the access to
+  lectures
 
 ## Grading scale
 - The scale is A–F, where F is fail and A–E are pass
@@ -111,8 +142,8 @@ const { data, loading, error, reload } = useFetch(fetcher, deps)
 
 ## Mock API
 All data comes from src/api/api.ts and mockData.ts. Changes (new courses,
-enrollment status) are lost when the page is reloaded. It will be replaced
-by real backend calls later.
+applications, enrollment status) are lost when the page is reloaded. It will
+be replaced by real backend calls later.
 
 ## Project structure
 ```
