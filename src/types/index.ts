@@ -68,13 +68,13 @@ export type NewCourseData = {
 export type LectureType = "live" | "recorded";
 
 export type Lecture = {
-    id: number;
-    courseId: number;
-    title: string;
-    link: string;
-    order: number; //order in the course
-    type: LectureType;
-    startsAt?: string;
+  id: number;
+  courseId: number;
+  title: string;
+  link: string;
+  order: number; //order in the course
+  type: LectureType;
+  startsAt?: string; // ISO time in UTC, only for live lectures
 };
 
 export type NewLectureData = {
