@@ -65,10 +65,23 @@ export type NewCourseData = {
     imageUrl: string;
 };
 
+export type LectureType = "live" | "recorded";
+
 export type Lecture = {
     id: number;
     courseId: number;
     title: string;
     link: string;
     order: number; //order in the course
-}
+    type: LectureType;
+    startsAt?: string;
+};
+
+export type NewLectureData = {
+    courseId: number;
+    title: string;
+    link: string;
+    type: LectureType;
+    startsAt?: string;
+};
+
