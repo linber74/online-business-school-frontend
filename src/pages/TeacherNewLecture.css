@@ -1,0 +1,14 @@
+.teacher-new-lecture{
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.teacher-new-lecture-error{
+    color: var(--color-error);
+}
+
+.teacher-new-lecture-message{
+    color: var(--color-success);
+    font-weight: bold;
+}
