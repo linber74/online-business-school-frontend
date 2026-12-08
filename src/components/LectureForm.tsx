@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { type LectureType, type Course, type NewLectureData } from "../types";
 import { validateLecture } from "../utils/validateLecture";
+import "./LectureForm.css"
 
 function LectureForm({
   courses,
