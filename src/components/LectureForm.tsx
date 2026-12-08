@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { type LectureType, type Course, type NewLectureData } from "../types";
+import { validateLecture } from "../utils/validateLecture";
 
 function LectureForm({
   courses,
@@ -21,6 +22,29 @@ function LectureForm({
 
   function handleSubmit(e: React.SyntheticEvent) {
     e.preventDefault();
+
+    const data: NewLectureData = {
+      courseId: Number(courseId),
+      title: title.trim(),
+      link: link.trim(),
+      type: type,
+      startsAt:
+        type === "live" && startsAt
+          ? new Date(startsAt).toISOString()
+          : undefined,
+    };
+
+    const newErrors = validateLecture(data);
+    if (!courseId) {
+      newErrors.courseId = "Course is required";
+    }
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length > 0) {
+      return;
+    }
+
+    onSubmit(data);
   }
 
   return (
