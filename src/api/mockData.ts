@@ -75,6 +75,7 @@ export const mockLectures: Lecture[] = [
     title: "Introduction to marketing",
     link: "https://example.com/marketing-1",
     order: 1,
+    type: "recorded",
   },
   {
     id: 2,
@@ -82,6 +83,8 @@ export const mockLectures: Lecture[] = [
     title: "Know your customer",
     link: "https://example.com/marketing-2",
     order: 2,
+    type: "live",
+    startsAt: "2026-12-15T13:00:00Z",
   },
   {
     id: 3,
@@ -89,6 +92,7 @@ export const mockLectures: Lecture[] = [
     title: "Marketing channels and campaigns",
     link: "https://example.com/marketing-3",
     order: 3,
+    type: "recorded",
   },
 
   // Leadership (courseId 2)
@@ -98,6 +102,7 @@ export const mockLectures: Lecture[] = [
     title: "What is leadership?",
     link: "https://example.com/leadership-1",
     order: 1,
+    type: "recorded",
   },
   {
     id: 5,
@@ -105,6 +110,7 @@ export const mockLectures: Lecture[] = [
     title: "Communication and feedback",
     link: "https://example.com/leadership-2",
     order: 2,
+    type: "recorded",
   },
   {
     id: 6,
@@ -112,6 +118,8 @@ export const mockLectures: Lecture[] = [
     title: "Leading a team through change",
     link: "https://example.com/leadership-3",
     order: 3,
+    type: "live",
+    startsAt: "2026-12-16T09:00:00Z",
   },
 
   // Financial analysis (courseId 3)
@@ -121,6 +129,7 @@ export const mockLectures: Lecture[] = [
     title: "Reading a balance sheet",
     link: "https://example.com/finance-1",
     order: 1,
+    type: "recorded",
   },
   {
     id: 8,
@@ -128,6 +137,7 @@ export const mockLectures: Lecture[] = [
     title: "Income statement and cash flow",
     link: "https://example.com/finance-2",
     order: 2,
+    type: "recorded",
   },
   {
     id: 9,
@@ -135,5 +145,6 @@ export const mockLectures: Lecture[] = [
     title: "Key ratios and decision making",
     link: "https://example.com/finance-3",
     order: 3,
+    type: "recorded",
   },
 ];

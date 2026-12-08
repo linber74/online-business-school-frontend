@@ -15,6 +15,7 @@ import type {
   User,
   Lecture,
   Enrollment,
+  NewLectureData,
 } from "../types";
 
 const FETCH_DELAY = 0;
@@ -195,4 +196,30 @@ export async function getLectures(courseId: number): Promise<Lecture[]> {
     .filter((l) => l.courseId === courseId)
     .sort((a, b) => a.order - b.order);
   return lectures;
+}
+
+export async function createLecture(data: NewLectureData): Promise<Lecture> {
+  await delay(FETCH_DELAY);
+
+  const course = mockCourses.find((item) => item.id === data.courseId);
+
+  if (!course) {
+    throw new Error("Course not found");
+  }
+
+  const courseLectures = mockLectures.filter(
+    (lecture) => lecture.courseId === data.courseId,
+  );
+
+  const order = courseLectures.length + 1;
+
+  const newLecture: Lecture = {
+    id: nextId(mockLectures),
+    order,
+    ...data,
+  };
+
+  mockLectures.push(newLecture);
+
+  return newLecture;
 }
