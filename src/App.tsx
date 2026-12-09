@@ -17,6 +17,7 @@ import AdminNewCourse from "./pages/AdminNewCourse";
 import Footer from "./components/Footer";
 import Lectures from "./pages/Lectures";
 import TeacherNewLecture from "./pages/TeacherNewLecture";
+import TeacherEditLecture from "./pages/TeacherEditLecture";
 
 function App() {
   return (
@@ -66,6 +67,14 @@ function App() {
             element={
               <ProtectedRoute role="teacher">
                 <TeacherNewLecture />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/teacher/lectures/:id/edit"
+            element={
+              <ProtectedRoute role="teacher">
+                <TeacherEditLecture />
               </ProtectedRoute>
             }
           />

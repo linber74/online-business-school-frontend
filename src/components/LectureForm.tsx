@@ -12,12 +12,12 @@ import { toLocalInputValue } from "../utils/toLocalInputValue";
 function LectureForm({
   courses,
   onSubmit,
-  intialData: initialData,
+  initialData,
   submitLabel,
 }: {
   courses: Course[];
   onSubmit: (data: NewLectureData) => void;
-  intialData?: Lecture;
+  initialData?: Lecture;
   submitLabel?: string;
 }) {
   const [courseId, setCourseId] = useState(

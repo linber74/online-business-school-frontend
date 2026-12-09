@@ -1,0 +1,14 @@
+.teacher-edit-lecture{
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.teacher-edit-lecture-error{
+  color: var(--color-error);
+}
+
+.teacher-edit-lecture-back{        
+  display: inline-block;
+  margin-bottom: 1rem;
+}
