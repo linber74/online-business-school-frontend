@@ -1,21 +1,37 @@
 import { useState } from "react";
-import { type LectureType, type Course, type NewLectureData } from "../types";
+import {
+  type Lecture,
+  type LectureType,
+  type Course,
+  type NewLectureData,
+} from "../types";
 import { validateLecture } from "../utils/validateLecture";
-import "./LectureForm.css"
+import "./LectureForm.css";
+import { toLocalInputValue } from "../utils/toLocalInputValue";
 
 function LectureForm({
   courses,
   onSubmit,
+  intialData: initialData,
+  submitLabel,
 }: {
   courses: Course[];
   onSubmit: (data: NewLectureData) => void;
+  intialData?: Lecture;
+  submitLabel?: string;
 }) {
-  const [courseId, setCourseId] = useState("");
-  const [title, setTitle] = useState("");
-  const [link, setLink] = useState("");
+  const [courseId, setCourseId] = useState(
+    initialData ? String(initialData.courseId) : "",
+  );
+  const [title, setTitle] = useState(initialData?.title ?? "");
+  const [link, setLink] = useState(initialData?.link ?? "");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [type, setType] = useState<LectureType>("recorded");
-  const [startsAt, setStartsAt] = useState("");
+  const [type, setType] = useState<LectureType>(
+    initialData?.type ?? "recorded",
+  );
+  const [startsAt, setStartsAt] = useState(
+    initialData?.startsAt ? toLocalInputValue(initialData.startsAt) : "",
+  );
 
   function clearError(field: string) {
     setErrors((prev) => ({ ...prev, [field]: "" }));
@@ -59,6 +75,7 @@ function LectureForm({
             setCourseId(e.target.value);
             clearError("courseId");
           }}
+          disabled={initialData !== undefined}
         >
           <option value="">Select course</option>
           {courses.map((course) => (
@@ -129,7 +146,7 @@ function LectureForm({
         </div>
       )}
       <button className="btn" type="submit">
-        Add lecture
+        {submitLabel ?? "Add lecture"}
       </button>
     </form>
   );
