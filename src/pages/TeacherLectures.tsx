@@ -12,7 +12,6 @@ function TeacherLectures() {
     data: lectures,
     loading: lecturesLoading,
     error: lecturesError,
-    reload,
   } = useFetch(
     () => (courseId ? getLectures(Number(courseId)) : Promise.resolve([])),
     [courseId],
