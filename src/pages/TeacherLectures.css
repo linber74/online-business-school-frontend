@@ -49,3 +49,32 @@
   border-radius: var(--radius);
   font-size: 0.875rem;
 }
+
+.teacher-lectures-delete {
+  background: var(--color-error);
+}
+
+.teacher-lectures-delete:hover {
+  background: #991b1b;
+}
+
+.teacher-lectures-cancel {
+  background: white;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.teacher-lectures-cancel:hover {
+  background: #f3f4f6;
+}
+
+.teacher-lectures-confirm {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.teacher-lectures-list li > .teacher-lectures-delete {
+  margin-left: auto;
+}
