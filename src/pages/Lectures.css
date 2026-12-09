@@ -25,3 +25,27 @@
   justify-content: space-between;
   align-items: center;
 }
+
+.lectures-info{
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.lectures-badge{
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+}
+
+.lectures-badge-live{
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.lectures-time{
+  font-size: 0.875rem;
+}
