@@ -1,0 +1,33 @@
+.lecture-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lecture-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lecture-form-field label {
+  font-weight: bold;
+}
+
+.lecture-form-field input,
+.lecture-form-field select {
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.lecture-form .btn {
+  margin-top: 1rem;
+}
+
+.lecture-form-error {
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin: 0;
+}
