@@ -3,6 +3,7 @@ import { useFetch } from "../hooks/useFetch";
 import { getLectures, getMyCourses } from "../api/api";
 import "./Lectures.css";
 import { useAuth } from "../context/AuthContext";
+import { formatLectureTime } from "../utils/formatLectureTime";
 
 function Lectures() {
   const { id } = useParams();
@@ -34,7 +35,9 @@ function Lectures() {
       <main className="lectures">
         <h2>Lectures</h2>
         <p>You don't have access to this course yet.</p>
-        <Link className="lectures-back" to="/my-courses">Back to My Courses</Link>
+        <Link className="lectures-back" to="/my-courses">
+          Back to My Courses
+        </Link>
       </main>
     );
   }
@@ -44,7 +47,9 @@ function Lectures() {
       <main className="lectures">
         <h2>Lectures: {data.title}</h2>
         <p>No lectures yet.</p>
-        <Link className="lectures-back" to="/my-courses">Back to My Courses</Link>
+        <Link className="lectures-back" to="/my-courses">
+          Back to My Courses
+        </Link>
       </main>
     );
   }
@@ -55,7 +60,25 @@ function Lectures() {
       <ul className="lectures-list">
         {data.lectures.map((lecture) => (
           <li key={lecture.id}>
-            {lecture.order}. {lecture.title}
+            <div className="lectures-info">
+              <span>
+                {lecture.order}. {lecture.title}
+              </span>
+              <span
+                className={
+                  lecture.type === "live"
+                    ? "lectures-badge lectures-badge-live"
+                    : "lectures-badge"
+                }
+              >
+                {lecture.type === "live" ? "Live" : "Recorded"}
+              </span>
+              {lecture.startsAt && (
+                <span className="lectures-time">
+                  {formatLectureTime(lecture.startsAt)}
+                </span>
+              )}
+            </div>
             <a
               className="btn"
               href={lecture.link}
@@ -67,7 +90,9 @@ function Lectures() {
           </li>
         ))}
       </ul>
-      <Link className="lectures-back" to="/my-courses">Back to My Courses</Link>
+      <Link className="lectures-back" to="/my-courses">
+        Back to My Courses
+      </Link>
     </main>
   );
 }
