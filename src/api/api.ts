@@ -223,3 +223,25 @@ export async function createLecture(data: NewLectureData): Promise<Lecture> {
 
   return newLecture;
 }
+
+export async function deleteLecture(lectureId: number): Promise<void> {
+  await delay(FETCH_DELAY);
+
+  const index = mockLectures.findIndex((item) => item.id === lectureId);
+
+  if (index === -1) {
+    throw new Error("Lecture not found");
+  }
+
+  const courseId = mockLectures[index].courseId;
+
+  mockLectures.splice(index, 1);
+
+  const courseLectures = mockLectures
+    .filter((l) => l.courseId === courseId)
+    .sort((a, b) => a.order - b.order);
+
+  courseLectures.forEach((item, i) => {
+    item.order = i + 1;
+  });
+}
