@@ -224,6 +224,32 @@ export async function createLecture(data: NewLectureData): Promise<Lecture> {
   return newLecture;
 }
 
+export async function getLecture(
+  lectureId: number,
+): Promise<Lecture | undefined> {
+  await delay(FETCH_DELAY);
+  return mockLectures.find((item) => item.id === lectureId);
+}
+
+export async function updateLecture(
+  lectureId: number,
+  data: NewLectureData,
+): Promise<Lecture> {
+  await delay(FETCH_DELAY);
+
+  const lecture = mockLectures.find((l) => l.id === lectureId);
+  if (!lecture) {
+    throw new Error("Lecture not found");
+  }
+
+  lecture.title = data.title;
+  lecture.link = data.link;
+  lecture.type = data.type;
+  lecture.startsAt = data.startsAt;
+
+  return lecture;
+}
+
 export async function deleteLecture(lectureId: number): Promise<void> {
   await delay(FETCH_DELAY);
 

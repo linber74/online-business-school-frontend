@@ -63,7 +63,8 @@ by `ProtectedRoute`.
 - Public: Home, Courses, Course details, Login, Register
 - Student: Dashboard, My courses, Lectures (/courses/:id/lectures), Student info
 - Admin: /admin, /admin/enrollments, /admin/courses/new
-- Teacher: /teacher, /teacher/lectures/new, /teacher/lectures
+- Teacher: /teacher, /teacher/lectures/new, /teacher/lectures,
+  /teacher/lectures/:id/edit
 - Error pages: 403 (no access), 404 (not found)
 
 ## Features
@@ -79,7 +80,7 @@ by `ProtectedRoute`.
 - Footer that stays at the bottom of the page
 - Lectures are either Live or Recorded. Live lectures have a date and time
 - Students see a Live/Recorded badge and the lecture time in their own time zone
-- Teachers add lectures, see them per course and delete them
+- Teachers add, edit and delete lectures, and see them per course
 
 ## Lectures (live and recorded)
 A `Lecture` has a `type`: `"live"` or `"recorded"` (`LectureType` in
@@ -97,8 +98,10 @@ A `Lecture` has a `type`: `"live"` or `"recorded"` (`LectureType` in
 - `order` is set by the API (number of lectures + 1). When a lecture is
   deleted the remaining lectures are renumbered, so there are no gaps
 - The form is `LectureForm` and the checks are in `validateLecture`
-- Teacher pages: `/teacher/lectures/new` (add) and `/teacher/lectures`
-  (choose a course, see the lectures, delete with confirmation)
+- Teacher pages: `/teacher/lectures/new` (add), `/teacher/lectures`
+  (choose a course, see the lectures, edit or delete with confirmation)
+  and `/teacher/lectures/:id/edit` (edit). The course cannot be changed
+  when editing
 - To test, log in as the teacher and use a link like
   `https://example.com/test-lecture`
 
@@ -181,7 +184,7 @@ src/
   hooks/        useFetch (loading, error and data for pages)
   pages/        Pages (Home, Courses, Login, Register, Dashboard ...)
   types/        Shared TypeScript types
-  utils/        Helper functions (validateRegister, validateCourse, validateLecture, formatLectureTime, getHomePath, grades)
+  utils/        Helper functions (validateRegister, validateCourse, validateLecture, formatLectureTime, toLocalInputValue, getHomePath, grades)
 ```
 
 ## Workflow
