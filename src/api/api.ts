@@ -227,15 +227,15 @@ export async function createLecture(data: NewLectureData): Promise<Lecture> {
 export async function deleteLecture(lectureId: number): Promise<void> {
   await delay(FETCH_DELAY);
 
-  const index = mockLectures.findIndex((item) => item.id === lectureId);
+  const lecture_index = mockLectures.findIndex((item) => item.id === lectureId);
 
-  if (index === -1) {
+  if (lecture_index === -1) {
     throw new Error("Lecture not found");
   }
 
-  const courseId = mockLectures[index].courseId;
+  const courseId = mockLectures[lecture_index].courseId;
 
-  mockLectures.splice(index, 1);
+  mockLectures.splice(lecture_index, 1);
 
   const courseLectures = mockLectures
     .filter((l) => l.courseId === courseId)
