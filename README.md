@@ -49,7 +49,7 @@ tested:
 | Role    | Start page | Can access                          |
 |---------|------------|-------------------------------------|
 | Student | /dashboard | Courses, My courses, Lectures, Student info |
-| Teacher | /teacher   | Teacher area                        |
+| Teacher | /teacher   | Teacher area, add and manage lectures |
 | Admin   | /admin     | Admin area, enrollments, new course |
 
 Route protection in the frontend is only for user experience. The backend
@@ -63,7 +63,8 @@ by `ProtectedRoute`.
 - Public: Home, Courses, Course details, Login, Register
 - Student: Dashboard, My courses, Lectures (/courses/:id/lectures), Student info
 - Admin: /admin, /admin/enrollments, /admin/courses/new
-- Teacher: /teacher (empty for now)
+- Teacher: /teacher, /teacher/lectures/new, /teacher/lectures,
+  /teacher/lectures/:id/edit
 - Error pages: 403 (no access), 404 (not found)
 
 ## Features
@@ -77,6 +78,37 @@ by `ProtectedRoute`.
 - Admin confirms or rejects enrollments
 - Admin creates courses (form with validation)
 - Footer that stays at the bottom of the page
+- Lectures are either Live or Recorded. Live lectures have a date and time
+- Students see a Live/Recorded badge and the lecture time in their own time zone
+- Teachers add, edit and delete lectures, and see them per course
+
+## Lectures (live and recorded)
+A `Lecture` has a `type`: `"live"` or `"recorded"` (`LectureType` in
+`src/types/index.ts`).
+
+| Field      | Live                    | Recorded |
+|------------|-------------------------|----------|
+| `link`     | Required, `https://`    | Required, `https://` |
+| `startsAt` | Required (ISO, UTC)     | Not used |
+
+- `startsAt` is stored in UTC with a `Z`, for example
+  `"2026-12-15T13:00:00Z"`. The backend should store UTC too
+- Students see the time in their own time zone with the zone name, for
+  example `15 Dec 2026, 14:00 CET` (`formatLectureTime`)
+- `order` is set by the API (number of lectures + 1). When a lecture is
+  deleted the remaining lectures are renumbered, so there are no gaps
+- The form is `LectureForm` and the checks are in `validateLecture`
+- Teacher pages: `/teacher/lectures/new` (add), `/teacher/lectures`
+  (choose a course, see the lectures, edit or delete with confirmation)
+  and `/teacher/lectures/:id/edit` (edit). The course cannot be changed
+  when editing
+- To test, log in as the teacher and use a link like
+  `https://example.com/test-lecture`
+
+Notes:
+- The checks in the frontend are only for user experience. The backend must
+  check that the teacher owns the course
+- It is not decided yet if a teacher should only see their own courses
 
 ## Enrollment statuses
 | Status    | Meaning                                  |
@@ -141,20 +173,18 @@ const { data, loading, error, reload } = useFetch(fetcher, deps)
   footer at the bottom
 
 ## Mock API
-All data comes from src/api/api.ts and mockData.ts. Changes (new courses,
-applications, enrollment status) are lost when the page is reloaded. It will
-be replaced by real backend calls later.
+All data comes from src/api/api.ts and mockData.ts. Changes (new courses, new lectures, applications, enrollment status) are lost when the page is reloaded. It will be replaced by real backend calls later.
 
 ## Project structure
 ```
 src/
   api/          Mock API (replaced by real backend calls later)
-  components/   Reusable parts (Header, Footer, Card, CourseCard, CourseForm, ProtectedRoute)
+  components/   Reusable parts (Header, Footer, Card, CourseCard, CourseForm, LectureForm, ProtectedRoute)
   context/      AuthContext (logged-in user)
   hooks/        useFetch (loading, error and data for pages)
   pages/        Pages (Home, Courses, Login, Register, Dashboard ...)
   types/        Shared TypeScript types
-  utils/        Helper functions (validateRegister, validateCourse, getHomePath, grades)
+  utils/        Helper functions (validateRegister, validateCourse, validateLecture, formatLectureTime, toLocalInputValue, getHomePath, grades)
 ```
 
 ## Workflow
