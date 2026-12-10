@@ -2,6 +2,7 @@ import { useState } from "react";
 import { deleteLecture, getCourses, getLectures } from "../api/api";
 import { useFetch } from "../hooks/useFetch";
 import "./TeacherLectures.css";
+import { Link } from "react-router-dom";
 
 function TeacherLectures() {
   const { data: courses, loading, error } = useFetch(getCourses, []);
@@ -76,33 +77,43 @@ function TeacherLectures() {
               <span className="teacher-lectures-type">
                 {lecture.type === "live" ? "Live" : "Recorded"}
               </span>
-              {deleteId === lecture.id ? (
-                <span className="teacher-lectures-confirm">
-                  Are you sure?
-                  <button
-                    className="btn teacher-lectures-delete"
-                    type="button"
-                    onClick={() => handleDelete(lecture.id)}
-                  >
-                    Yes, delete
-                  </button>
-                  <button
-                    className="btn teacher-lectures-cancel"
-                    type="button"
-                    onClick={() => setDeleteId(null)}
-                  >
-                    Cancel
-                  </button>
-                </span>
-              ) : (
-                <button
-                  className="btn teacher-lectures-delete"
-                  type="button"
-                  onClick={() => setDeleteId(lecture.id)}
-                >
-                  Delete
-                </button>
-              )}
+              <span className="teacher-lectures-actions">
+                {deleteId === lecture.id ? (
+                  <span className="teacher-lectures-confirm">
+                    Are you sure?
+                    <button
+                      className="btn teacher-lectures-delete-confirm"
+                      type="button"
+                      onClick={() => handleDelete(lecture.id)}
+                    >
+                      Yes, delete
+                    </button>
+                    <button
+                      className="btn teacher-lectures-cancel"
+                      type="button"
+                      onClick={() => setDeleteId(null)}
+                    >
+                      Cancel
+                    </button>
+                  </span>
+                ) : (
+                  <>
+                    <Link
+                      className="btn teacher-lectures-edit"
+                      to={`/teacher/lectures/${lecture.id}/edit`}
+                    >
+                      Edit
+                    </Link>
+                    <button
+                      className="btn teacher-lectures-delete"
+                      type="button"
+                      onClick={() => setDeleteId(lecture.id)}
+                    >
+                      Delete
+                    </button>
+                  </>
+                )}
+              </span>
             </li>
           ))}
         </ul>

@@ -50,11 +50,32 @@
   font-size: 0.875rem;
 }
 
+.teacher-lectures-edit {
+  background: white;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.teacher-lectures-edit:hover {
+  background: #eff6ff;
+}
+
 .teacher-lectures-delete {
-  background: var(--color-error);
+  background: white;
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
 }
 
 .teacher-lectures-delete:hover {
+  background: #fef2f2;
+}
+
+.teacher-lectures-delete-confirm {
+  background: var(--color-error);
+  color: white;
+}
+
+.teacher-lectures-delete-confirm:hover {
   background: #991b1b;
 }
 
@@ -69,12 +90,22 @@
 }
 
 .teacher-lectures-confirm {
-  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  white-space: nowrap;
 }
 
-.teacher-lectures-list li > .teacher-lectures-delete {
-  margin-left: auto;
+.teacher-lectures-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* luft mellan Edit och Delete */
+  margin-left: auto; /* knuffar knapparna till höger */
+  flex-shrink: 0;
+}
+
+.teacher-lectures-actions .btn {
+  white-space: nowrap; /* "Yes, delete" blir en rad */
+  padding: 0.4rem 0.9rem; /* mindre knappar */
+  font-size: 0.9rem;
 }
