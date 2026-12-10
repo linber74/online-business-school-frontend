@@ -9,6 +9,7 @@ function TeacherDashboard() {
         <Link className="teacher-dashboard-link" to="/teacher/lectures/new">
           Add lecture
         </Link>
+        <Link className="teacher-dashboard-link" to="/teacher/lectures">Manage lectures</Link>
       </div>
     </main>
   );
