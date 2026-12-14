@@ -19,6 +19,7 @@ import Lectures from "./pages/Lectures";
 import TeacherNewLecture from "./pages/TeacherNewLecture";
 import TeacherEditLecture from "./pages/TeacherEditLecture";
 import TeacherLectures from "./pages/TeacherLectures";
+import TeacherCourses from "./pages/TeacherCourses";
 
 function App() {
   return (
@@ -60,6 +61,14 @@ function App() {
             element={
               <ProtectedRoute role="teacher">
                 <TeacherDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/teacher/courses"
+            element={
+              <ProtectedRoute role="teacher">
+                <TeacherCourses />
               </ProtectedRoute>
             }
           />
