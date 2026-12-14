@@ -1,4 +1,4 @@
-import type { Course, User, Enrollment, Lecture } from "../types";
+import type { Course, User, Enrollment, Lecture, CourseTeacher } from "../types";
 
 export const mockCourses: Course[] = [
   {
@@ -147,4 +147,9 @@ export const mockLectures: Lecture[] = [
     order: 3,
     type: "recorded",
   },
+];
+
+export const mockCourseTeachers: CourseTeacher[] = [
+  { courseId: 1, teacherId: 3, isMain: true },
+  { courseId: 2, teacherId: 3, isMain: false },
 ];

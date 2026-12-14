@@ -4,6 +4,7 @@ import {
   mockUsers,
   type MockUser,
   mockLectures,
+  mockCourseTeachers,
 } from "./mockData";
 import type {
   AdminEnrollment,
@@ -16,6 +17,7 @@ import type {
   Lecture,
   Enrollment,
   NewLectureData,
+  TeacherCourse,
 } from "../types";
 
 const FETCH_DELAY = 0;
@@ -270,4 +272,20 @@ export async function deleteLecture(lectureId: number): Promise<void> {
   courseLectures.forEach((item, i) => {
     item.order = i + 1;
   });
+}
+
+export async function getTeacherCourses(teacherId: number): Promise <TeacherCourse[]> {
+  await delay(FETCH_DELAY);
+
+  const links = mockCourseTeachers.filter((l) => l.teacherId === teacherId);
+
+  return links
+    .map((link) => {
+      const course = mockCourses.find((c) => c.id === link.courseId);
+      if (!course) {
+        return null;
+      }
+      return { course, isMain: link.isMain };
+    })
+    .filter((item) => item !== null);
 }
