@@ -165,7 +165,7 @@ export async function createEnrollment(
   mockEnrollments.push(newEnrollment);
 }
 
-export async function createCourse(data: NewCourseData): Promise<Course> {
+export async function createCourse(data: NewCourseData, teacherId?: number): Promise<Course> {
   await delay(300);
 
   const codeExists = mockCourses.some(
@@ -188,6 +188,10 @@ export async function createCourse(data: NewCourseData): Promise<Course> {
   };
 
   mockCourses.push(newCourse);
+
+  if (teacherId !== undefined) {
+    mockCourseTeachers.push({courseId: newCourse.id, teacherId: teacherId, isMain: true})
+  }
 
   return newCourse;
 }
