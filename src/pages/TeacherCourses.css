@@ -1,0 +1,46 @@
+.teacher-courses {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.teacher-courses-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.teacher-courses-list li {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.teacher-courses-info h3,
+.teacher-courses-info p {
+  margin: 0;
+}
+
+.teacher-courses-badge {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+}
+
+.teacher-courses-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.teacher-courses-actions .btn {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}

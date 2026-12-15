@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import "./TeacherDashboard.css"
+import "./TeacherDashboard.css";
 
 function TeacherDashboard() {
   return (
@@ -9,7 +9,12 @@ function TeacherDashboard() {
         <Link className="teacher-dashboard-link" to="/teacher/lectures/new">
           Add lecture
         </Link>
-        <Link className="teacher-dashboard-link" to="/teacher/lectures">Manage lectures</Link>
+        <Link className="teacher-dashboard-link" to="/teacher/lectures">
+          Manage lectures
+        </Link>
+        <Link className="teacher-dashboard-link" to="/teacher/courses">
+          My courses
+        </Link>
       </div>
     </main>
   );

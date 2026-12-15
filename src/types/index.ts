@@ -85,3 +85,15 @@ export type NewLectureData = {
     startsAt?: string;
 };
 
+export type CourseTeacher = {
+    courseId: number;
+    teacherId: number;
+    isMain: boolean;
+};
+
+export type TeacherCourse = {
+    course: Course;
+    isMain: boolean;
+};
+
+
