@@ -13,7 +13,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import TeacherDashboard from "./pages/TeacherDashboard";
 import NotFound from "./pages/NotFound";
 import AdminEnrollments from "./pages/AdminEnrollments";
-import AdminNewCourse from "./pages/AdminNewCourse";
+import NewCourse from "./pages/NewCourse";
 import Footer from "./components/Footer";
 import Lectures from "./pages/Lectures";
 import TeacherNewLecture from "./pages/TeacherNewLecture";
@@ -73,6 +73,14 @@ function App() {
             }
           />
           <Route
+            path="/teacher/courses/new"
+            element={
+              <ProtectedRoute role="teacher">
+                <NewCourse />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/teacher/lectures/new"
             element={
               <ProtectedRoute role="teacher">
@@ -116,7 +124,7 @@ function App() {
             path="/admin/courses/new"
             element={
               <ProtectedRoute role="admin">
-                <AdminNewCourse />
+                <NewCourse />
               </ProtectedRoute>
             }
           />

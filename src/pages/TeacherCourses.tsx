@@ -52,6 +52,9 @@ function TeacherCourses() {
           ))}
         </ul>
       )}
+      <Link className="btn teacher-courses-create" to="/teacher/courses/new">
+        Create course
+      </Link>
     </main>
   );
 }

@@ -44,3 +44,10 @@
   font-size: 0.9rem;
   white-space: nowrap;
 }
+
+.teacher-courses-create {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+}
