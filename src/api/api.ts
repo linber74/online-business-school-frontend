@@ -293,3 +293,8 @@ export async function getTeacherCourses(teacherId: number): Promise <TeacherCour
     })
     .filter((item) => item !== null);
 }
+
+export async function getTeacherCourseList(teacherId: number): Promise<Course[]>{
+  const items = await getTeacherCourses(teacherId);
+  return items.map((item) => item.course);
+}
