@@ -1,14 +1,24 @@
 import { useState, useEffect } from "react";
 import { useFetch } from "../hooks/useFetch";
-import { createLecture, getCourses } from "../api/api";
+import { createLecture, getTeacherCourseList } from "../api/api";
 import type { NewLectureData } from "../types";
 import LectureForm from "../components/LectureForm";
+import { useAuth } from "../context/AuthContext";
 import "./TeacherNewLecture.css";
 
 function TeacherNewLecture() {
-
   const MESSAGE_TIMEOUT = 3000;
-  const { data: courses, loading, error } = useFetch(getCourses, []);
+
+  const { user } = useAuth();
+  const {
+    data: courses,
+    loading,
+    error,
+  } = useFetch(
+    () => (user ? getTeacherCourseList(user.id) : Promise.resolve([])),
+    [user?.id],
+  );
+
   const [saveError, setSaveError] = useState("");
   const [saveMessage, setSaveMessage] = useState("");
   const [formKey, setFormKey] = useState(0);

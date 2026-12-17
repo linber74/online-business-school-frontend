@@ -1,15 +1,26 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch";
-import { getCourses, getLecture, updateLecture } from "../api/api";
+import { getLecture, updateLecture, getTeacherCourseList } from "../api/api";
 import { useState } from "react";
 import type { NewLectureData } from "../types";
 import LectureForm from "../components/LectureForm";
+import { useAuth } from "../context/AuthContext";
 import "./TeacherEditLecture.css";
 
 function TeacherEditLecture() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { data: courses, loading, error } = useFetch(getCourses, []);
+
+  const { user } = useAuth();
+  const {
+    data: courses,
+    loading,
+    error,
+  } = useFetch(
+    () => (user ? getTeacherCourseList(user.id) : Promise.resolve([])),
+    [user?.id],
+  );
+
   const {
     data: lecture,
     loading: lectureLoading,

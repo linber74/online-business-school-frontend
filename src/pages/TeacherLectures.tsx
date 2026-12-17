@@ -1,11 +1,20 @@
 import { useState } from "react";
-import { deleteLecture, getCourses, getLectures } from "../api/api";
+import { deleteLecture, getLectures, getTeacherCourseList } from "../api/api";
 import { useFetch } from "../hooks/useFetch";
 import "./TeacherLectures.css";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function TeacherLectures() {
-  const { data: courses, loading, error } = useFetch(getCourses, []);
+  const { user } = useAuth();
+  const {
+    data: courses,
+    loading,
+    error,
+  } = useFetch(
+    () => (user ? getTeacherCourseList(user.id) : Promise.resolve([])),
+    [user?.id],
+  );
 
   const [courseId, setCourseId] = useState("");
   const [deleteId, setDeleteId] = useState<number | null>(null);
